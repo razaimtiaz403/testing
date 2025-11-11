@@ -1,110 +1,83 @@
-Here's a complete `README.md` file based on your project structure and `pubspec.yaml`, formatted professionally for a GitHub submission.
-
-```markdown
 # Test Task Flutter Application
 
-This repository contains a Flutter application developed as a test task. The application demonstrates a modular architecture, state management, and basic UI components.
-
-## Table of Contents
-
-1.  [Dependencies Used & Why](#1-dependencies-used--why)
-2.  [Project Structure](#2-project-structure)
-3.  [App Screenshots](#3-app-screenshots)
-4.  [App Video](#4-app-video)
-5.  [App APK](#5-app-apk)
-6.  [Getting Started](#6-getting-started)
-    *   [Installation](#installation)
-    *   [Running the Application](#running-the-application)
+This repository contains the Flutter interview assignment delivered as a feature-complete mobile experience. The README consolidates every asset required for review so stakeholders can explore the build, inspect the UX, and understand the implementation quickly.
 
 ---
 
 ## 1. Dependencies Used & Why
 
-This project utilizes the following third-party packages to enhance functionality and streamline development:
+- `cupertino_icons` — ships the iOS icon pack used alongside the default Material set so the UI stays platform-consistent.
+- `get` — lightweight state management, navigation, and dependency injection; keeps controllers lean and reactive without boilerplate.
+- `flutter_svg` — renders vector-based illustrations and icons (`assets/icons/`) crisply on any screen density.
+- `intl` — formats dates and numbers for locale-aware UI components across the app.
 
-*   **`cupertino_icons`**: `^1.0.8`
-    *   **Purpose**: Provides a set of high-fidelity Cupertino icons for iOS-style UI elements, ensuring a consistent look and feel across platforms when needed.
-*   **`get`**: `^4.7.2`
-    *   **Purpose**: A powerful and lightweight solution for state management, dependency injection, and route management. It simplifies development by providing a reactive approach to UI updates and efficient resource management.
-*   **`flutter_svg`**: `^2.2.1`
-    *   **Purpose**: Enables the use of Scalable Vector Graphics (SVG) in Flutter applications. This is crucial for displaying high-quality, resolution-independent vector assets, improving scalability and reducing app size compared to raster images.
-*   **`intl`**: `^0.20.2`
-    *   **Purpose**: Provides internationalization and localization facilities, including message formatting, date and number formatting, and bidirectional text support. Essential for building applications that can cater to diverse linguistic and regional preferences.
+---
 
 ## 2. Project Structure
-
-The application follows a clean and modular architecture, organized into the following main directories within the `lib` folder:
 
 ```
 lib/
 ├── core/
-│   ├── extension/
-│   └── theme/
-│       ├── app_color.dart
-│       ├── app_constant.dart
-│       ├── app_text_style.dart
-│       └── app_assets.dart
-├── modules/
+│   ├── app_assets.dart          # Central reference for asset paths
+│   ├── extension/               # Global Dart extensions (e.g., padding helpers)
+│   └── theme/                   # Design system: colors, constants, text styles
+├── modules/                     # Feature-first folders for each screen
 │   ├── home_screen/
-│   │   ├── controller/
-│   │   ├── model/
-│   │   ├── view/
-│   │   ├── widgets/
-│   │   └── app_export.dart
-│   ├── mood_screen/
-│   │   ├── controller/
-│   │   ├── model/
-│   │   ├── view/
-│   │   ├── widget/
-│   │   └── app_export.dart
-│   └── plan_screen/
-│       └── widget/
-└── main.dart
+│   │   ├── controller/          # GetX controllers + state
+│   │   ├── model/               # Data models specific to Home
+│   │   ├── view/                # UI widgets composing the screen
+│   │   └── widgets/             # Reusable, feature-scoped widgets
+│   ├── mood_screem/             # Mood tracking experience (controller, view, widgets)
+│   └── plan_screen/             # Workout planning flow (controller, model, view, widget)
+└── widget/                      # Shared widgets available across modules
+    ├── app_export.dart          # Barrel file aggregating shared exports
+    ├── app_image.dart           # Helpers for rendering asset images/SVGs
+    ├── bottom_navbar.dart       # Global bottom navigation component
+    └── coustom_text.dart        # Text widget with app-wide typography defaults
 ```
 
-*   **`lib/core`**:
-    *   Contains core functionalities and shared resources across the application.
-    *   **`extension`**: Holds Dart extensions that add new functionalities to existing types (e.g., string manipulation, date formatting).
-    *   **`theme`**: Manages the application's visual theme and assets.
-        *   `app_color.dart`: Defines all color schemes used throughout the application.
-        *   `app_constant.dart`: Stores global constants (e.g., API keys, default values).
-        *   `app_text_style.dart`: Centralizes text styles for consistent typography.
-        *   `app_assets.dart`: Manages paths and references to static assets like images and icons.
-*   **`lib/modules`**:
-    *   Organizes features or screens into independent modules, promoting reusability and maintainability. Each module (e.g., `home_screen`, `mood_screen`, `plan_screen`) typically contains:
-        *   **`controller`**: Handles the business logic and state management for the screen (using GetX controllers).
-        *   **`model`**: Defines the data structures and models pertinent to the screen.
-        *   **`view`**: Contains the UI widgets responsible for rendering the screen.
-        *   **`widgets`**: Houses smaller, reusable UI components specific to that module.
-        *   **`app_export.dart`**: A barrel file to export all necessary files from the module, simplifying imports in other parts of the application.
-*   **`lib/main.dart`**:
-    *   The entry point of the Flutter application, responsible for initializing the app and defining the root widget.
+Additional platform folders (`android/`, `ios/`, `web/`, `windows/`, `linux/`, `macos/`) are the standard Flutter-generated scaffolding needed to build the app on each target.
+
+---
 
 ## 3. App Screenshots
 
-Below are screenshots showcasing the main features and user interface of the application.
+Inline previews (click to open the full-resolution image):
 
-*   [View Screenshots]
-  
+- ![Home Screen](https://drive.google.com/uc?export=view&id=1UlLDlX7FNmY2x1VBBi3QCkYGkD-8jfLu)
+- ![Plan Screen](https://drive.google.com/uc?export=view&id=1tror-zn4RP8HKTeDtJIRT1ZwXJX6hZXH)
+- ![Mood Screen](https://drive.google.com/uc?export=view&id=1hb988FMTIGJkkVY-pLgM_piVh8wmpMNT)
 
-![Home Screen](https://drive.google.com/file/d/1UlLDlX7FNmY2x1VBBi3QCkYGkD-8jfLu/view?usp=sharing)
+For convenience, you can also browse the shared Google Drive folder that hosts the entire screenshot set:
 
-![Plan Screen](https://drive.google.com/file/d/1tror-zn4RP8HKTeDtJIRT1ZwXJX6hZXH/view?usp=sharing)
+- [View Screenshot Gallery](https://drive.google.com/drive/folders/1x1O98Jm1eeOCWYJp4lyVSimlUbU4i_YU?usp=sharing)
 
-
-![Mood Screen](https://drive.google.com/file/d/1hb988FMTIGJkkVY-pLgM_piVh8wmpMNT/view?usp=sharing)
+---
 
 ## 4. App Video
 
-Watch a short video demonstration of the app's flow and core functionalities.
+- [▶️ Watch App Demo Video](https://drive.google.com/file/d/1JrtFgfmxsfxzne2fci9DtyGAcJdxlAVP/preview) — opens the preview player in-browser.
+- [⬇️ Direct MP4 Download](https://drive.google.com/uc?export=download&id=1JrtFgfmxsfxzne2fci9DtyGAcJdxlAVP)
 
-*   [Watch App Demo Video](https://drive.google.com/file/d/1JrtFgfmxsfxzne2fci9DtyGAcJdxlAVP/view?usp=sharing)
-
+---
 
 ## 5. App APK
 
-You can download and install the Android Application Package (APK) directly to test the app on an Android device.
+- [⬇️ Download Release APK](https://drive.google.com/uc?export=download&id=1A8tuoVJ9V2pNiJ5GJ0KRSxjQYUsxVI8p) — installs on any Android device configured for sideloading.
 
-*   [Download APK](https://drive.google.com/file/d/1A8tuoVJ9V2pNiJ5GJ0KRSxjQYUsxVI8p/view?usp=sharing)
+---
+
+## Getting Started (Local Development)
+
+1. **Clone & install:** `git clone https://github.com/razaimtiaz403/testing.git && cd testing`
+2. **Fetch packages:** `flutter pub get`
+3. **Run the app:** `flutter run` (select a device or emulator when prompted)
+4. **Build release APK:** `flutter build apk --release` (outputs to `build/app/outputs/flutter-apk/`)
+
+---
+
+## Contact
+
+For any follow-up questions about the implementation or review materials, please reach out via the contact information shared during the interview process.
 
 
